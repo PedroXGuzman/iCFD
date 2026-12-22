@@ -1,0 +1,14 @@
+{
+  "name": "icfd",
+  "version": "0.1.0",
+  "private": true,
+  "description": "2D high-order flux reconstruction flow solver for WebGPU, aimed at iPad Safari",
+  "type": "module",
+  "scripts": {
+    "generate": "node tools/generate.js",
+    "serve": "node tools/serve.js",
+    "test": "node --test test/operators.test.js test/pacing.test.js test/cpu.test.js",
+    "test:gpu": "node --test test/gpu.test.js"
+  },
+  "engines": { "node": ">=20" }
+}

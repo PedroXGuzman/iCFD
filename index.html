@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>iCFD flow solver</title>
+<meta name="claude:search" content="A 2D computational fluid dynamics solver that runs live on the graphics chip through WebGPU, made for iPad. Pick a flow, element order and grid, watch vortices move and roll up, and run an accuracy check against the exact isentropic vortex. A large square flow picture in blue and red sits beside a control panel. Also known as a CFD simulator, high-order flux reconstruction or Euler solver.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="stage" aria-label="Flow picture">
+    <div class="fit"><canvas id="flow" width="800" height="800" role="img" aria-label="Live picture of the simulated flow"></canvas>
+      <p id="notice" role="alert" hidden></p></div>
+    <div class="under">
+      <button id="play" type="button">Pause</button>
+      <button id="restart" type="button">Restart</button>
+      <div class="scale"><span id="lo"></span><i id="bar"></i><span id="hi"></span><b id="what"></b></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h1>iCFD</h1>
+    <p>Compressible flow, solved live on this device's graphics chip.</p>
+    <form id="settings">
+      <fieldset data-name="flow"><legend>Flow</legend></fieldset>
+      <fieldset data-name="field"><legend>Show</legend></fieldset>
+      <fieldset data-name="p"><legend>Element type</legend></fieldset>
+      <fieldset data-name="nx"><legend>Elements per side</legend></fieldset>
+      <p id="coarse" hidden>This grid is coarse for shear layers. Small extra vortices between the big ones are a grid error, and go away at 64 or more.</p>
+      <fieldset data-name="pace"><legend>Playback</legend></fieldset>
+      <label class="switch"><input type="checkbox" id="lines">Element outlines</label>
+      <label class="switch"><input type="checkbox" id="filter">Stabilising filter</label>
+    </form>
+    <dl>
+      <div><dt>Simulated time</dt><dd id="time">0</dd></div>
+      <div><dt>Solution points</dt><dd id="points">0</dd></div>
+      <div><dt>Time steps per second</dt><dd id="rate">0</dd></div>
+      <div><dt>Values updated per second</dt><dd id="dofs">0</dd></div>
+      <div id="errorRow"><dt>Density error, exact comparison</dt><dd id="error">0</dd></div>
+      <div><dt>Change in total mass</dt><dd id="mass">0</dd></div>
+    </dl>
+    <section class="check">
+      <h2>Accuracy check</h2>
+      <p>Moves a vortex across three grids and compares each result with the exact answer. Finer grids should cut the error at a known rate, called the order.</p>
+      <button id="check" type="button">Run the check</button>
+      <table id="results" hidden>
+        <thead><tr><th>Elements</th><th>Density error</th><th>Order</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="verdict" role="status"></p>
+    </section>
+  </section>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
